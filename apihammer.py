@@ -109,8 +109,6 @@ def run_benchmark(
 
     start = time.monotonic()
     with ThreadPoolExecutor(max_workers=concurrency) as pool:
-        futures = [_do_request(req, timeout) for _ in range(num_requests)]
-        # Actually submit
         futs = [pool.submit(_do_request, req, timeout) for _ in range(num_requests)]
         for fut in as_completed(futs):
             result.results.append(fut.result())
