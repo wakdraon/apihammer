@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "apihammer"
+version = "0.1.0"
+description = "A fast HTTP load testing CLI using Python stdlib"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [
+    { name = "wakdraon" },
+]
+keywords = ["http", "load-testing", "benchmarking", "cli"]
+
+[project.scripts]
+apihammer = "apihammer:main"
